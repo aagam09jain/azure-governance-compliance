@@ -1,0 +1,4 @@
+"Name","Scope","Compliance state","Resource compliance","Non-compliant resources","Non-compliant policies"
+"GOV-02-Mandatory-Classification","Azure for Students/rg-privacy-grc-lab","Compliant","100% (1 out of 1)","0","0"
+"GOV-01-Mandatory-Owner-Tag","Azure for Students/rg-privacy-grc-lab","Compliant","100% (1 out of 1)","0","0"
+"Allowed resource deployment regions","Azure for Students","Compliant","100% (0 out of 0)","0","0"

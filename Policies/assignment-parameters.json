@@ -1,0 +1,27 @@
+{
+  "note": "Reconstructed documentation; not an Azure-exported template or deployable ARM file.",
+  "scope": "/subscriptions/<subscription-id>/resourceGroups/rg-privacy-grc-lab",
+  "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/871b6d14-10aa-478d-b590-94f262ecfa99",
+  "assignments": [
+    {
+      "displayName": "GOV-01-Mandatory-Owner-Tag",
+      "parameters": {
+        "tagName": {
+          "value": "Owner"
+        }
+      },
+      "enforcementMode": "Default",
+      "effect": "Deny"
+    },
+    {
+      "displayName": "GOV-02-Mandatory-Classification",
+      "parameters": {
+        "tagName": {
+          "value": "DataClassification"
+        }
+      },
+      "enforcementMode": "Default",
+      "effect": "Deny"
+    }
+  ]
+}

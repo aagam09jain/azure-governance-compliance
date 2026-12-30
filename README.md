@@ -4,7 +4,11 @@
 
 `Azure Policy` `Control testing` `1 virtual network` `1 finding closed`
 
-All six lab tests passed. I tested how Azure handles two missing tags at different stages of a virtual network’s life. Azure blocked deployment when I omitted the owner. When I introduced a classification rule after deployment, Azure flagged the existing network for review. I added the missing tag and verified that both rules passed on the same network.
+**[Open the interactive case study](https://aagam09jain.github.io/azure-governance-compliance/)**
+
+Azure blocked a new virtual network when I omitted the owner tag. When I introduced a classification rule after deployment, Azure flagged the existing network for review. I added the missing classification tag and verified that both checks passed on the same network.
+
+All six tests produced the expected results. The [project diary](Project-Diary.md) records the steps and evidence.
 
 **[One-page case study (PDF)](Reports/Azure-Policy-Case-Study.pdf)** · [Technical report (PDF)](Reports/Azure-Policy-Project-Report.pdf) · [Control workbook (Excel)](Compliance/Azure-Policy-Workbook.xlsx)
 
@@ -27,20 +31,16 @@ I kept **FIND-01** open until the dashboard reflected the change. I then compare
 
 **Scope of the result.** The two tag checks covered one network in `rg-privacy-grc-lab`. The export shows 0/0 for location. TC-06 tested enforcement separately.
 
+## Two further deployment tests
 
-## Deployment checks and final review
+Both requests passed the initial portal check. Azure then rejected each during deployment validation.
 
-### TC-05 · Missing classification
+| Test | Request | Activity Log evidence |
+|---|---|---|
+| TC-05 | [UAE North with only the owner tag](Evidence/E19.png) | [RequestDisallowedByPolicy](Evidence/E22.png) identified the missing DataClassification tag. |
+| TC-06 | [Central India with both tags](Evidence/E23.png) | [RequestDisallowedByAzure](Evidence/E25.png) identified the subscription restriction. Central India was outside the [five allowed regions](Evidence/E26.png). |
 
-I supplied Owner = ITsecurity in [UAE North](Evidence/E19.png) and omitted only DataClassification. The [Activity Log](Evidence/E22.png) recorded RequestDisallowedByPolicy and identified the missing key. This confirms the expected behaviour of [GOV-02](Evidence/E18.png). The excerpt does not name the assignment.
-
-### TC-06 · Region outside the subscription list
-
-I supplied [both tags](Evidence/E23.png) in Central India, which falls outside the [five permitted regions](Evidence/E26.png). The [Activity Log](Evidence/E25.png) recorded RequestDisallowedByAzure and identified the subscription restriction. This test covers one location under Azure for Students.
-
-### Final review
-
-Both requests passed the initial portal check and failed during deployment validation as expected. The [inventory](Evidence/E27.png) shows only the original virtual network in the lab group. The [dashboard](Evidence/E28.png) shows both tag assignments at 1/1 and the regional assignment at 0/0. The tests establish neither tag accuracy nor legal compliance with residency requirements.
+The [final inventory](Evidence/E27.png) showed only the original network in the lab group. The [final dashboard](Evidence/E28.png) showed 1/1 for each tag check and 0/0 for location.
 
 ## How I investigated the deployment failure
 
@@ -59,16 +59,12 @@ The [failed deployment](Evidence/E03.png) showed that Azure rejected the request
 | [Reports](Reports/README.md) | Summary and detailed assessment |
 | [References](References/README.md) | Microsoft guidance and illustrative ISO/IEC 27001 control mapping |
 
-## What remains untested
+## Scope and limitations
 
-- **Accuracy of tag values.** The policies checked for the required keys. A reviewer would still need to verify the responsible team and the classification against approved criteria.
+The tag rules checked whether each key was present. Verifying the owner and classification values would require separate review. The regional test covered one denied location. These results cannot establish legal data residency compliance or ISO certification.
 
-The ISO mapping illustrates how the lab evidence relates to selected controls. It does not establish certification or organisation-wide compliance.
+## Offline access
 
-## Open the interactive case study
-
-Extract the complete project folder and open `index.html` in a browser. The dashboard compares two recorded Azure Policy evaluations. All exhibits and downloads are included locally.
-
-The [evidence register](Evidence/README.md) describes the redactions applied to the public exhibits.
+Download and extract the repository, then open `index.html` in a browser. The dashboard compares two recorded evaluations. The [evidence register](Evidence/README.md) explains how the screenshots were redacted.
 
 **Aagam Jain** · Lawyer pursuing the Master of Cyber Law and Information Security (MCLIS) at National Law Institute University, Bhopal · [LinkedIn](https://www.linkedin.com/in/aagam-jain-95a591184/)

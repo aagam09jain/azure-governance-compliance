@@ -17,7 +17,7 @@ The owner rule blocked the first deployment. The classification rule identified 
 | [E08](E08.png) | GOV-01 retry | Deployment completed |
 | [E09](E09.png) | GOV-01 retry | Owner tag persisted |
 | [E10](E10.png) | GOV-02 finding | GOV-02 assignment |
-| [E11](E11.png) | GOV-02 finding | 0/1 overall, GOV-02 non-compliant |
+| [E11](E11.png) | GOV-02 finding | GOV-02 at 0/1 and GOV-01 at 1/1 |
 | [E12](E12.png) | GOV-02 finding | VNet non-compliance detail |
 | [E13](E13.png) | GOV-02 closure | Both tags persisted |
 | [E14](E14.png) | GOV-02 closure | Overall 1/1 (100%) |
@@ -38,23 +38,8 @@ The owner rule blocked the first deployment. The classification rule identified 
 
 ## Reading the results
 
-![Final policy results](E15.png)
+![Final policy results after both deployment tests](E28.png)
 
-The regional policy evaluated zero resources.  The tag checks establish presence only.
+The regional policy evaluated zero resources. The tag checks establish presence only.
 
 The exhibits are cropped portal screenshots. E04 masks the time columns, E05 masks the event timestamp, E06 masks account identifiers and E08 masks the numeric suffix of the deployment name. The original records are retained privately.
-
-## Deployment checks and final review
-
-### TC-05 · Missing classification
-
-I supplied Owner = ITsecurity in [UAE North](E19.png) and omitted only DataClassification. The [Activity Log](E22.png) recorded RequestDisallowedByPolicy and identified the missing key. This confirms the expected behaviour of [GOV-02](E18.png). The excerpt does not name the assignment.
-
-### TC-06 · Region outside the subscription list
-
-I supplied [both tags](E23.png) in Central India, which falls outside the [five permitted regions](E26.png). The [Activity Log](E25.png) recorded RequestDisallowedByAzure and identified the subscription restriction. This test covers one location under Azure for Students.
-
-### Final review
-
-Both requests passed the initial portal check and failed during deployment validation as expected. The [inventory](E27.png) shows only the original virtual network in the lab group. The [dashboard](E28.png) shows both tag assignments at 1/1 and the regional assignment at 0/0. The tests establish neither tag accuracy nor legal compliance with residency requirements.
-

@@ -56,21 +56,21 @@ dialog{width:min(1080px,94%);padding:24px;border:0;border-radius:12px;color:var(
 <details><summary>03 &nbsp; Introduce GOV-02 → Finding opens</summary><p>I applied the second rule after deployment. The existing network lacked DataClassification. Azure reported the gap and the network remained in place.</p></details>
 <details><summary>04 &nbsp; Correct → Recheck → Close</summary><p>I added DataClassification = Internal manually. I kept FIND-01 open until both policy results matched the final CSV export.</p></details>
 </div></div></div></section>
-<section id="tests"><small>02 &nbsp; / &nbsp; Test record</small><h2>Four tests passed. Two remain untested.</h2>
-<p class="intro">I counted a denial as a pass when the event named the expected rule. For corrections, I checked the saved resource and the next recorded policy evaluation. The dashboard above compares the two evaluations around the classification fix.</p>
+<section id="tests"><small>02 &nbsp; / &nbsp; Test record</small><h2>All six lab tests passed.</h2>
+<p class="intro">I verified the reason for each rejection in the Activity Log. For corrections, I checked the saved resource and the next recorded policy evaluation. The dashboard above compares the two evaluations around the classification fix.</p>
 <div class="test"><span class="no">TC-01</span><strong>Omit Owner</strong><p>Azure denied the request. The event named GOV-01. <a href="Evidence/E06.png" data-img="6">E06 ↗</a></p><b>Pass</b></div>
 <div class="test"><span class="no">TC-02</span><strong>Retry with Owner = ITsecurity</strong><p>Deployment succeeded. I confirmed the saved value. <a href="Evidence/E09.png" data-img="9">E09 ↗</a></p><b>Pass</b></div>
 <div class="test"><span class="no">TC-03</span><strong>Apply GOV-02 to the network</strong><p>Azure detected the missing classification key. <a href="Evidence/E12.png" data-img="12">E12 ↗</a></p><b>Pass</b></div>
 <div class="test"><span class="no">TC-04</span><strong>Add DataClassification = Internal</strong><p>Both checks passed on the same network. <a href="Evidence/E15.png" data-img="15">E15 ↗</a></p><b>Pass</b></div>
-<div class="test"><span class="no">TC-05</span><strong>Omit only classification at deployment</strong><p>A denial by GOV-02 remains unverified. </p><b>Not run</b></div>
-<div class="test"><span class="no">TC-06</span><strong>Request a disallowed region</strong><p>The regional policy evaluated zero resources. </p><b>Not run</b></div>
+<div class="test"><span class="no">TC-05</span><strong>Omit only classification at deployment</strong><p>Azure blocked the UAE North request because DataClassification was missing. <a href="Evidence/E22.png" data-img="22">E22 ↗</a></p><b>Pass</b></div>
+<div class="test"><span class="no">TC-06</span><strong>Request a disallowed region</strong><p>Azure blocked Central India despite both tags being present. <a href="Evidence/E25.png" data-img="25">E25 ↗</a></p><b>Pass</b></div><p class="intro">Both requests passed the initial portal check. The Activity Log shows why Azure rejected each during deployment validation. The final dashboard shows one network passing both tag checks and zero resources evaluated for location. <a href="Evidence/E28.png" data-img="28">E28 ↗</a></p>
 <details open><summary>FIND-01 · Root cause and corrective action</summary><p>The network predated GOV-02. Azure identified <strong>tags[DataClassification]</strong> as missing while the owner check still passed. I retained the owner and added the missing key. Classification moved from 0 of 1 to 1 of 1 compliant.</p><p>The final dashboard and CSV both draw from Azure Policy. The export records only the final state. <a href="Evidence/E11.png" data-img="11">View the earlier result</a> or <a href="Evidence/E15.png" data-img="15">inspect the closure evidence</a>.</p></details>
 </section>
 <section id="review"><small>03 &nbsp; / &nbsp; Interpretation</small><h2>What the evidence supports</h2>
 <div class="twos"><div><h3>Risk register</h3><p class="hint">Qualitative inherent risk ratings for this lab.</p>
 <details><summary>R-01 · Ownership · High</summary><p>An unowned resource can delay escalation. Check ITsecurity against an approved team directory.</p></details>
 <details><summary>R-02 · Classification · High</summary><p>A missing label can hinder handling decisions. Verify Internal against the information the network supports.</p></details>
-<details><summary>R-03 · Geography · High</summary><p>An untested location rule could leave a gap. Confirm the permitted locations and test a disallowed deployment separately.</p></details>
+<details><summary>R-03 · Geography · High</summary><p>Azure blocked Central India under the student subscription. Review legal and contractual residency requirements separately.</p></details>
 <details><summary>R-04 · Audit trail · Medium</summary><p>The denial record was available. Retention and log protection still need verification.</p></details>
 <details><summary>R-05 · Cloud spend · Medium</summary><p>The captured cost view showed no reported cost. Check final billing because charges may appear later.</p></details>
 </div><div><h3>Illustrative ISO/IEC 27001:2022 mapping</h3><p class="hint">These examples show partial coverage. The lab cannot establish certification.</p>
@@ -83,7 +83,7 @@ dialog{width:min(1080px,94%);padding:24px;border:0;border-radius:12px;color:var(
 <details open><summary>Lessons and limits</summary><p>I learned to check the event behind a denial and to separate saving a correction from verifying its effect. Both tag checks cover one network. An incorrect team name or classification could still pass. I would verify the values with the owner and review the underlying information before making any claim about data protection.</p></details>
 </section>
 <section id="evidence"><small>04 &nbsp; / &nbsp; Evidence register</small><h2>Inside the Azure portal</h2>
-<p class="intro">Select any of the 17 cropped exhibits to enlarge it. Dark bands conceal time fields in E04 and E05, identifiers in E06 and the numeric deployment suffix in E08.</p>
+<p class="intro">Select any of the 29 cropped exhibits to enlarge it. Dark bands conceal time fields in E04 and E05, identifiers in E06 and the numeric deployment suffix in E08.</p>
 <div class="gallery"><button data-img="0" data-src="Evidence/E00.png"><span class="no">E00</span> Filtered inventory<svg aria-hidden="true"><use href="#zoom"/></svg></button>
 <button data-img="1" data-src="Evidence/E01.png"><span class="no">E01</span> Resource group<svg aria-hidden="true"><use href="#zoom"/></svg></button>
 <button data-img="2" data-src="Evidence/E02.png"><span class="no">E02</span> Ownership assignment<svg aria-hidden="true"><use href="#zoom"/></svg></button>
@@ -100,20 +100,32 @@ dialog{width:min(1080px,94%);padding:24px;border:0;border-radius:12px;color:var(
 <button data-img="13" data-src="Evidence/E13.png"><span class="no">E13</span> Both saved tags<svg aria-hidden="true"><use href="#zoom"/></svg></button>
 <button data-img="14" data-src="Evidence/E14.png"><span class="no">E14</span> Overall compliance<svg aria-hidden="true"><use href="#zoom"/></svg></button>
 <button data-img="15" data-src="Evidence/E15.png"><span class="no">E15</span> Final policy results<svg aria-hidden="true"><use href="#zoom"/></svg></button>
-<button data-img="16" data-src="Evidence/E16.png"><span class="no">E16</span> Cost review<svg aria-hidden="true"><use href="#zoom"/></svg></button></div></section>
+<button data-img="16" data-src="Evidence/E16.png"><span class="no">E16</span> Cost review<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="17" data-src="Evidence/E17.png"><span class="no">E17</span> Missing tag warning<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="18" data-src="Evidence/E18.png"><span class="no">E18</span> Classification parameter<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="19" data-src="Evidence/E19.png"><span class="no">E19</span> UAE North with Owner only<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="20" data-src="Evidence/E20.png"><span class="no">E20</span> TC-05 deployment failed<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="21" data-src="Evidence/E21.png"><span class="no">E21</span> Policy violation summary<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="22" data-src="Evidence/E22.png"><span class="no">E22</span> TC-05 classification denial<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="23" data-src="Evidence/E23.png"><span class="no">E23</span> Central India with both tags<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="24" data-src="Evidence/E24.png"><span class="no">E24</span> TC-06 deployment failed<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="25" data-src="Evidence/E25.png"><span class="no">E25</span> TC-06 regional denial<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="26" data-src="Evidence/E26.png"><span class="no">E26</span> Five permitted regions<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="27" data-src="Evidence/E27.png"><span class="no">E27</span> Final resource inventory<svg aria-hidden="true"><use href="#zoom"/></svg></button>
+<button data-img="28" data-src="Evidence/E28.png"><span class="no">E28</span> Final compliance review<svg aria-hidden="true"><use href="#zoom"/></svg></button></div></section>
 <section id="files"><small>05 &nbsp; / &nbsp; Project files</small><h2>Downloads and sources</h2><div class="downloads"><a class="tile" href="Reports/Azure-Policy-Case-Study.pdf" download><span>Case study<small>PDF · 1 page</small></span><svg aria-hidden="true"><use href="#down"/></svg></a>
 <a class="tile" href="Reports/Azure-Policy-Project-Report.pdf" download><span>Technical report<small>PDF · 7 pages</small></span><svg aria-hidden="true"><use href="#down"/></svg></a>
 <a class="tile" href="Compliance/Azure-Policy-Workbook.xlsx" download><span>Control workbook<small>Excel · 7 sheets</small></span><svg aria-hidden="true"><use href="#down"/></svg></a>
 <a class="tile" href="Compliance/Final-Compliance-Report.csv" download><span>Final compliance export<small>CSV · 3 assignments</small></span><svg aria-hidden="true"><use href="#down"/></svg></a>
 <a class="tile" href="Project-Diary.md" download><span>Project diary<small>Markdown · 7 phases</small></span><svg aria-hidden="true"><use href="#down"/></svg></a>
 <a class="tile" href="Policies/assignment-parameters.json" download><span>Policy parameters<small>JSON · Reconstructed</small></span><svg aria-hidden="true"><use href="#down"/></svg></a></div>
-<details><summary>Project diary · Seven phases</summary><ol><li>I checked the inventory and created a dedicated resource group.</li>
+<details><summary>Project diary · Ten phases</summary><ol><li>I checked the inventory and created a dedicated resource group.</li>
 <li>I assigned the ownership rule to the group.</li>
 <li>I traced the rejection to GOV-01, added the owner and retried.</li>
 <li>I introduced the classification rule and compared the two results.</li>
 <li>I isolated the missing classification key on the existing network.</li>
 <li>I added Internal and confirmed that both tags were saved.</li>
-<li>I checked the new evaluation against the CSV, closed FIND-01 and reviewed the cost view separately.</li></ol></details>
+<li>I checked the new evaluation against the CSV, closed FIND-01 and reviewed the cost view separately.</li><li>I omitted only DataClassification in UAE North and verified the denial reason.</li><li>I supplied both tags in Central India and checked the subscription restriction.</li><li>I confirmed that only the original network remained in the lab and compared both tag checks with the export.</li></ol></details>
 <details><summary>Microsoft and ISO references</summary><ul><li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies#tags">Microsoft Learn | Built-in policies, Tags</a></li>
 <li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny">Microsoft Learn | Deny effect</a></li>
 <li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/how-to/determine-non-compliance">Microsoft Learn | Reasons for non-compliance</a></li>
